@@ -4,6 +4,7 @@ import { RtkCounterDemo } from '../components/demos/RtkCounterDemo';
 import { RtkTodoDemo } from '../components/demos/RtkTodoDemo';
 import { RtkMultiSliceDemo } from '../components/demos/RtkMultiSliceDemo';
 import { RtkQueryUsersDemo } from '../components/demos/RtkQueryUsersDemo';
+import { RtkQueryAdvancedDemo } from '../components/demos/RtkQueryAdvancedDemo';
 import { JsArrayMethodsDemo } from '../components/demos/JsArrayMethodsDemo';
 import { JsEventLoopDemo } from '../components/demos/JsEventLoopDemo';
 import { ReactUseStateDemo } from '../components/demos/ReactUseStateDemo';
@@ -17,7 +18,8 @@ type TabKey =
   | 'counter'
   | 'todo'
   | 'multi-slice'
-  | 'users-api';
+  | 'users-api'
+  | 'rtk-query-advanced';
 
 const TABS: { key: TabKey; label: string; icon: typeof Layers; desc: string }[] = [
   {
@@ -67,6 +69,12 @@ const TABS: { key: TabKey; label: string; icon: typeof Layers; desc: string }[] 
     label: 'RTK Query Users API',
     icon: Globe,
     desc: 'Simulated HTTP lifecycle, caching, providesTags & invalidatesTags.',
+  },
+  {
+    key: 'rtk-query-advanced',
+    label: 'RTK Query Pro',
+    icon: Globe,
+    desc: 'skip, pollingInterval, transformResponse & 401 JWT refresh.',
   },
 ];
 
@@ -118,6 +126,7 @@ export function PlaygroundPage() {
       {activeTab === 'todo' && <RtkTodoDemo />}
       {activeTab === 'multi-slice' && <RtkMultiSliceDemo />}
       {activeTab === 'users-api' && <RtkQueryUsersDemo />}
+      {activeTab === 'rtk-query-advanced' && <RtkQueryAdvancedDemo />}
     </div>
   );
 }

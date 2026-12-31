@@ -30,6 +30,7 @@ import { RtkCounterDemo } from '../components/demos/RtkCounterDemo';
 import { RtkTodoDemo } from '../components/demos/RtkTodoDemo';
 import { RtkMultiSliceDemo } from '../components/demos/RtkMultiSliceDemo';
 import { RtkQueryUsersDemo } from '../components/demos/RtkQueryUsersDemo';
+import { RtkQueryAdvancedDemo } from '../components/demos/RtkQueryAdvancedDemo';
 import { JsArrayMethodsDemo } from '../components/demos/JsArrayMethodsDemo';
 import { JsEventLoopDemo } from '../components/demos/JsEventLoopDemo';
 import { ReactUseStateDemo } from '../components/demos/ReactUseStateDemo';
@@ -315,6 +316,9 @@ export function LessonDetailPage() {
           )}
           {lesson.demoType === 'rtk-query-users' && (
             <RtkQueryUsersDemo onTriggerStepSequence={triggerStepPulse} />
+          )}
+          {lesson.demoType === 'rtk-query-advanced' && (
+            <RtkQueryAdvancedDemo onTriggerStepSequence={triggerStepPulse} />
           )}
           {lesson.demoType === 'js-array-methods' && (
             <JsArrayMethodsDemo onTriggerStepSequence={triggerStepPulse} />

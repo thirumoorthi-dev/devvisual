@@ -13,6 +13,7 @@ export type DemoType =
   | 'rtk-todo'
   | 'rtk-multi-slice'
   | 'rtk-query-users'
+  | 'rtk-query-advanced'
   | 'js-array-methods'
   | 'js-event-loop'
   | 'react-usestate-render'

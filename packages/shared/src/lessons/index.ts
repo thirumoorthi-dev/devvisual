@@ -7,6 +7,7 @@ import { rtkCounterLesson } from './rtkCounterLesson';
 import { rtkTodoLesson } from './rtkTodoLesson';
 import { rtkMultiSliceLesson } from './rtkMultiSliceLesson';
 import { rtkQueryUsersLesson } from './rtkQueryUsersLesson';
+import { rtkQueryAdvancedLesson } from './rtkQueryAdvancedLesson';
 
 export const LESSONS: Lesson[] = [
   jsArrayMethodsLesson,
@@ -17,6 +18,7 @@ export const LESSONS: Lesson[] = [
   rtkTodoLesson,
   rtkMultiSliceLesson,
   rtkQueryUsersLesson,
+  rtkQueryAdvancedLesson,
 ];
 
 export {
@@ -28,4 +30,5 @@ export {
   rtkTodoLesson,
   rtkMultiSliceLesson,
   rtkQueryUsersLesson,
+  rtkQueryAdvancedLesson,
 };

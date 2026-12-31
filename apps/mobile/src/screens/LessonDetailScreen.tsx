@@ -9,6 +9,7 @@ import { MobileCounterDemo } from '../components/MobileCounterDemo';
 import { MobileTodoDemo } from '../components/MobileTodoDemo';
 import { MobileUsersApiDemo } from '../components/MobileUsersApiDemo';
 import { MobileMultiSliceDemo } from '../components/MobileMultiSliceDemo';
+import { MobileRtkQueryAdvancedDemo } from '../components/MobileRtkQueryAdvancedDemo';
 import { MobileArrayMethodsDemo } from '../components/MobileArrayMethodsDemo';
 import { MobileUseEffectDemo } from '../components/MobileUseEffectDemo';
 import { colors } from '../theme/colors';
@@ -105,6 +106,9 @@ export function LessonDetailScreen() {
       )}
       {lesson.demoType === 'rtk-multi-slice' && (
         <MobileMultiSliceDemo onAction={bumpStep} />
+      )}
+      {lesson.demoType === 'rtk-query-advanced' && (
+        <MobileRtkQueryAdvancedDemo onAction={bumpStep} />
       )}
       {lesson.demoType === 'js-array-methods' && (
         <MobileArrayMethodsDemo onAction={bumpStep} />
