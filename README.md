@@ -2,14 +2,36 @@
 
 **DevVisual** is an interactive educational platform that helps interns, beginners, and junior developers **see how programming concepts execute internally** rather than memorizing definitions.
 
-Milestone 1 delivers a working monorepo with:
+It now ships **18 complete interactive lessons** across a shared monorepo containing:
 - A shared TypeScript curriculum & business-logic package (`@devvisual/shared`)
-- A modern React + Vite + Tailwind CSS web application (`@devvisual/web`)
-- A bare React Native CLI mobile application (`apps/mobile`)
-- Three genuinely interactive lessons powered by **real Redux Toolkit slices and RTK Query**:
-  1. **Redux Toolkit Counter** — actions, Immer reducer drafts, store commits, selector re-renders
-  2. **Redux Toolkit Todo** — typed payloads, add/edit/toggle/delete CRUD, action stream log
-  3. **RTK Query Users API** — simulated REST backend with real caching, `providesTags`, `invalidatesTags`, latency slider, error simulation, and full HTTP trace inspector
+- A modern React + Vite + Tailwind CSS web application (`@devvisual/web`) with code-splitting and vendor chunking
+- A bare React Native CLI mobile application (`apps/mobile`) with SVG flow diagrams and touch-friendly visualizers
+
+## Curriculum Overview (18 Interactive Lessons)
+
+1. **JavaScript Fundamentals (5 lessons)**
+   - Variables (`var`, `let`, `const`), Scope & Hoisting (TDZ)
+   - Closures & Lexical Backpacks
+   - Destructuring, Spread & Rest (Immutable Updates)
+   - `map()`, `filter()`, and `reduce()` Visualizer
+   - Event Loop, Promises & `async/await` Execution Order
+2. **React Fundamentals (7 lessons — before Redux)**
+   - Components, Props & Lifting State Up
+   - `useState`, Virtual DOM & Reconciliation
+   - `useEffect` Lifecycle: Dependencies & Cleanup
+   - `useRef`: DOM Access & Values Without Re-rendering
+   - `useMemo` & `useCallback`: Preventing Wasted Work
+   - Controlled Forms & Reusable Custom Hooks
+   - Context API vs Prop Drilling (And When to Use Redux)
+3. **Redux Toolkit (3 lessons)**
+   - Counter Application (real RTK slice, Immer draft, action log)
+   - Todo Application (CRUD with typed payloads & action stream)
+   - Multiple Slices (User + Cart + Notifications in one root store)
+4. **RTK Query & API Integration (2 lessons)**
+   - Users API CRUD, Caching, `providesTags` & `invalidatesTags`
+   - Advanced Patterns: `skip`, Polling, `transformResponse` & JWT Token Refresh (`401 → refresh → retry`)
+5. **React Native Fundamentals (1 lesson)**
+   - Web vs Mobile Primitives, Flexbox (`column` default) & `FlatList` Virtualization
 
 ## Project Structure
 
@@ -38,6 +60,7 @@ devvisual/
         pages/
         App.tsx
         main.tsx
+      vite.config.ts
     mobile/
       src/
         theme/
@@ -50,17 +73,7 @@ devvisual/
   README.md
 ```
 
-## Prerequisites
-
-- **Node.js** 18+ (tested with Node 22)
-- **npm** 9+
-- For bare React Native CLI mobile development:
-  - Android Studio / Android SDK (Android)
-  - Xcode & CocoaPods on macOS (iOS)
-
 ## Quick Start — Web Application
-
-From `d:\Projects\devvisual`:
 
 ```bash
 npm install
@@ -99,15 +112,16 @@ cd apps/mobile/ios && pod install && cd ..
 npm run ios
 ```
 
-## Development Roadmap
+## Completed Phases
 
-- **Phase 1 (Complete):** Monorepo, shared package, web & mobile dashboards, module/lesson navigation, local persistence
-- **Phase 2 (Next):** Interactive JavaScript Fundamentals (closures, `map`/`filter`/`reduce`, promises, async/await, event loop) & React Fundamentals (Virtual DOM, reconciliation, hooks)
-- **Phase 3 (In Progress — Counter & Todo Complete):** Add Multiple Slices demo (User + Cart + Notification slices), `createAsyncThunk()`, and middleware visualizers
-- **Phase 4 (In Progress — Users API Complete):** Add polling, `skip`, `transformResponse`, and JWT token-refresh visual flows
-- **Phase 5:** React Native interactive comparisons (Web vs Mobile, Flexbox, FlatList virtualization)
-- **Phase 6:** Expanded quiz bank, coding sandbox exercises, and deeper progress analytics
+- **Phase 1:** Monorepo, `@devvisual/shared`, web & mobile dashboards, Redux Toolkit Counter/Todo, RTK Query Users API, `localStorage` persistence
+- **Phase 2:** JavaScript (`map`/`filter`/`reduce`, Event Loop) & React (`useState`, `useEffect`) visualizers
+- **Phase 3:** Multiple Redux Slices (User, Cart & Notifications in one store)
+- **Phase 4:** Advanced RTK Query (`skip`, polling, `transformResponse`, JWT refresh interceptor)
+- **Phase 5:** React Native Essentials (Web vs Mobile, Flexbox, `FlatList`)
+- **Fundamentals Expansion:** Added JavaScript (Scope/Hoisting, Closures, Destructuring/Spread) & React (Props/Lifting State, `useRef`, `useMemo`/`useCallback`, Controlled Forms/Custom Hooks, Context vs Prop Drilling)
+- **Phase 6:** Route-level `React.lazy()` code-splitting, Vite `manualChunks` optimization, updated documentation
 
 ## Simulation Notice
 
-The **RTK Query Users API** demonstration runs a real RTK Query `createApi` slice inside the live Redux store with real caching and tag invalidation. Its HTTP responses are generated by a clearly labeled in-memory simulated REST backend (`baseQuery`) so learners can trigger latency, 500 errors, and full CRUD offline without needing a live server.
+The **RTK Query Users API** demo runs a real RTK Query `createApi` slice inside the live Redux store with real caching and tag invalidation. Its HTTP responses are generated by a clearly labeled in-memory simulated REST backend (`baseQuery`) so learners can test latency, 500 errors, and full CRUD offline without needing a live server.
