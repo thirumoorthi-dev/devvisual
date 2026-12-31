@@ -1,0 +1,114 @@
+import { useState } from 'react';
+import { Atom, Code2, Globe, Layers, ListTodo, RefreshCw, Zap } from 'lucide-react';
+import { RtkCounterDemo } from '../components/demos/RtkCounterDemo';
+import { RtkTodoDemo } from '../components/demos/RtkTodoDemo';
+import { RtkQueryUsersDemo } from '../components/demos/RtkQueryUsersDemo';
+import { JsArrayMethodsDemo } from '../components/demos/JsArrayMethodsDemo';
+import { JsEventLoopDemo } from '../components/demos/JsEventLoopDemo';
+import { ReactUseStateDemo } from '../components/demos/ReactUseStateDemo';
+import { ReactUseEffectDemo } from '../components/demos/ReactUseEffectDemo';
+
+type TabKey =
+  | 'js-arrays'
+  | 'js-event-loop'
+  | 'react-usestate'
+  | 'react-useeffect'
+  | 'counter'
+  | 'todo'
+  | 'users-api';
+
+const TABS: { key: TabKey; label: string; icon: typeof Layers; desc: string }[] = [
+  {
+    key: 'js-arrays',
+    label: 'JS map/filter/reduce',
+    icon: Code2,
+    desc: 'Step item by item through immutable array transformations.',
+  },
+  {
+    key: 'js-event-loop',
+    label: 'JS Event Loop',
+    icon: Zap,
+    desc: 'Call Stack, Microtasks, and Macrotasks execution order.',
+  },
+  {
+    key: 'react-usestate',
+    label: 'React useState',
+    icon: Atom,
+    desc: 'setState vs plain variables & Virtual DOM patching.',
+  },
+  {
+    key: 'react-useeffect',
+    label: 'React useEffect',
+    icon: RefreshCw,
+    desc: 'Live mount, dependency updates, skips & cleanup log.',
+  },
+  {
+    key: 'counter',
+    label: 'RTK Counter',
+    icon: Layers,
+    desc: 'Single slice, actions, Immer draft, store & selector re-render.',
+  },
+  {
+    key: 'todo',
+    label: 'RTK Todo',
+    icon: ListTodo,
+    desc: 'Array CRUD with typed payloads & live action history.',
+  },
+  {
+    key: 'users-api',
+    label: 'RTK Query Users API',
+    icon: Globe,
+    desc: 'Simulated HTTP lifecycle, caching, providesTags & invalidatesTags.',
+  },
+];
+
+export function PlaygroundPage() {
+  const [activeTab, setActiveTab] = useState<TabKey>('js-arrays');
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold text-white">Interactive Playground</h1>
+        <p className="text-sm text-slate-400 mt-1">
+          Experiment freely with JavaScript, React, Redux Toolkit, and RTK Query visualizers.
+        </p>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {TABS.map((tab) => {
+          const Icon = tab.icon;
+          const isActive = activeTab === tab.key;
+          return (
+            <button
+              key={tab.key}
+              onClick={() => setActiveTab(tab.key)}
+              className={`text-left rounded-xl border p-3.5 transition-all ${
+                isActive
+                  ? 'border-violet-500/60 bg-violet-500/10'
+                  : 'border-slate-800 bg-surface-900 hover:border-slate-700'
+              }`}
+            >
+              <div className="flex items-center gap-2 text-xs font-semibold text-white mb-1">
+                <Icon
+                  className={`w-4 h-4 ${
+                    isActive ? 'text-violet-300' : 'text-slate-400'
+                  }`}
+                />
+                {tab.label}
+              </div>
+              <p className="text-[11px] text-slate-400 leading-relaxed">{tab.desc}</p>
+            </button>
+          );
+        })}
+      </div>
+
+      {activeTab === 'js-arrays' && <JsArrayMethodsDemo />}
+      {activeTab === 'js-event-loop' && <JsEventLoopDemo />}
+      {activeTab === 'react-usestate' && <ReactUseStateDemo />}
+      {activeTab === 'react-useeffect' && <ReactUseEffectDemo />}
+      {activeTab === 'counter' && <RtkCounterDemo />}
+      {activeTab === 'todo' && <RtkTodoDemo />}
+      {activeTab === 'users-api' && <RtkQueryUsersDemo />}
+    </div>
+  );
+}

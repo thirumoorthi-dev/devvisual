@@ -1,0 +1,22 @@
+{
+  "name": "devvisual",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "packages/*",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace=@devvisual/web run dev",
+    "build:web": "npm --workspace=@devvisual/web run build",
+    "typecheck:web": "npm --workspace=@devvisual/web run typecheck",
+    "typecheck:shared": "npm --workspace=@devvisual/shared run typecheck",
+    "mobile:start": "npm --prefix apps/mobile run start",
+    "mobile:android": "npm --prefix apps/mobile run android",
+    "mobile:ios": "npm --prefix apps/mobile run ios",
+    "mobile:typecheck": "npm --prefix apps/mobile run typecheck"
+  },
+  "dependencies": {
+    "6am-erp": "file:../6AMERPMODULE/ERPLite.SixAM.UI.App"
+  }
+}
