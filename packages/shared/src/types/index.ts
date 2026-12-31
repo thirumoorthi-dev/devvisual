@@ -19,6 +19,9 @@ export type DemoType =
   | 'react-props-lifting'
   | 'react-usestate-render'
   | 'react-useeffect-lifecycle'
+  | 'react-useref'
+  | 'react-memo-callback'
+  | 'react-forms-custom-hooks'
   | 'react-context'
   | 'rn-core-basics'
   | 'none';

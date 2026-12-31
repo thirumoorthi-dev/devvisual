@@ -4,6 +4,9 @@ import { jsEventLoopLesson } from './jsEventLoopLesson';
 import { reactPropsLiftingLesson } from './reactPropsLiftingLesson';
 import { reactUseStateLesson } from './reactUseStateLesson';
 import { reactUseEffectLesson } from './reactUseEffectLesson';
+import { reactUseRefLesson } from './reactUseRefLesson';
+import { reactMemoCallbackLesson } from './reactMemoCallbackLesson';
+import { reactFormsCustomHooksLesson } from './reactFormsCustomHooksLesson';
 import { reactContextLesson } from './reactContextLesson';
 import { rtkCounterLesson } from './rtkCounterLesson';
 import { rtkTodoLesson } from './rtkTodoLesson';
@@ -18,6 +21,9 @@ export const LESSONS: Lesson[] = [
   reactPropsLiftingLesson,
   reactUseStateLesson,
   reactUseEffectLesson,
+  reactUseRefLesson,
+  reactMemoCallbackLesson,
+  reactFormsCustomHooksLesson,
   reactContextLesson,
   rtkCounterLesson,
   rtkTodoLesson,
@@ -33,6 +39,9 @@ export {
   reactPropsLiftingLesson,
   reactUseStateLesson,
   reactUseEffectLesson,
+  reactUseRefLesson,
+  reactMemoCallbackLesson,
+  reactFormsCustomHooksLesson,
   reactContextLesson,
   rtkCounterLesson,
   rtkTodoLesson,

@@ -9,6 +9,9 @@ import { JsArrayMethodsDemo } from '../components/demos/JsArrayMethodsDemo';
 import { JsEventLoopDemo } from '../components/demos/JsEventLoopDemo';
 import { ReactUseStateDemo } from '../components/demos/ReactUseStateDemo';
 import { ReactUseEffectDemo } from '../components/demos/ReactUseEffectDemo';
+import { ReactUseRefDemo } from '../components/demos/ReactUseRefDemo';
+import { ReactMemoCallbackDemo } from '../components/demos/ReactMemoCallbackDemo';
+import { ReactFormsCustomHooksDemo } from '../components/demos/ReactFormsCustomHooksDemo';
 import { ReactPropsLiftingDemo } from '../components/demos/ReactPropsLiftingDemo';
 import { ReactContextDemo } from '../components/demos/ReactContextDemo';
 import { RnFlexboxCompareDemo } from '../components/demos/RnFlexboxCompareDemo';
@@ -19,6 +22,9 @@ type TabKey =
   | 'react-props-lifting'
   | 'react-usestate'
   | 'react-useeffect'
+  | 'react-useref'
+  | 'react-memo-callback'
+  | 'react-forms'
   | 'react-context'
   | 'rn-flexbox'
   | 'counter'
@@ -57,6 +63,24 @@ const TABS: { key: TabKey; label: string; icon: typeof Layers; desc: string }[] 
     label: 'React useEffect',
     icon: RefreshCw,
     desc: 'Live mount, dependency updates, skips & cleanup log.',
+  },
+  {
+    key: 'react-useref',
+    label: 'React useRef',
+    icon: Atom,
+    desc: 'DOM focus & mutable storage with zero re-renders.',
+  },
+  {
+    key: 'react-memo-callback',
+    label: 'useMemo / useCallback',
+    icon: Zap,
+    desc: 'Cache derived values & stabilize child props.',
+  },
+  {
+    key: 'react-forms',
+    label: 'Controlled Forms',
+    icon: Code2,
+    desc: 'Live validation & reusable custom hooks.',
   },
   {
     key: 'react-context',
@@ -147,6 +171,9 @@ export function PlaygroundPage() {
       {activeTab === 'react-props-lifting' && <ReactPropsLiftingDemo />}
       {activeTab === 'react-usestate' && <ReactUseStateDemo />}
       {activeTab === 'react-useeffect' && <ReactUseEffectDemo />}
+      {activeTab === 'react-useref' && <ReactUseRefDemo />}
+      {activeTab === 'react-memo-callback' && <ReactMemoCallbackDemo />}
+      {activeTab === 'react-forms' && <ReactFormsCustomHooksDemo />}
       {activeTab === 'react-context' && <ReactContextDemo />}
       {activeTab === 'rn-flexbox' && <RnFlexboxCompareDemo />}
       {activeTab === 'counter' && <RtkCounterDemo />}

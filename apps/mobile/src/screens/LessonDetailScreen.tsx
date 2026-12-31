@@ -123,6 +123,9 @@ export function LessonDetailScreen() {
       {(lesson.demoType === 'js-event-loop' ||
         lesson.demoType === 'react-usestate-render' ||
         lesson.demoType === 'react-props-lifting' ||
+        lesson.demoType === 'react-useref' ||
+        lesson.demoType === 'react-memo-callback' ||
+        lesson.demoType === 'react-forms-custom-hooks' ||
         lesson.demoType === 'react-context') && (
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Interactive Step Walkthrough</Text>

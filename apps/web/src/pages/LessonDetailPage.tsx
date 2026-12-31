@@ -35,6 +35,9 @@ import { JsArrayMethodsDemo } from '../components/demos/JsArrayMethodsDemo';
 import { JsEventLoopDemo } from '../components/demos/JsEventLoopDemo';
 import { ReactUseStateDemo } from '../components/demos/ReactUseStateDemo';
 import { ReactUseEffectDemo } from '../components/demos/ReactUseEffectDemo';
+import { ReactUseRefDemo } from '../components/demos/ReactUseRefDemo';
+import { ReactMemoCallbackDemo } from '../components/demos/ReactMemoCallbackDemo';
+import { ReactFormsCustomHooksDemo } from '../components/demos/ReactFormsCustomHooksDemo';
 import { ReactPropsLiftingDemo } from '../components/demos/ReactPropsLiftingDemo';
 import { ReactContextDemo } from '../components/demos/ReactContextDemo';
 import { RnFlexboxCompareDemo } from '../components/demos/RnFlexboxCompareDemo';
@@ -334,6 +337,15 @@ export function LessonDetailPage() {
           )}
           {lesson.demoType === 'react-useeffect-lifecycle' && (
             <ReactUseEffectDemo onTriggerStepSequence={triggerStepPulse} />
+          )}
+          {lesson.demoType === 'react-useref' && (
+            <ReactUseRefDemo onTriggerStepSequence={triggerStepPulse} />
+          )}
+          {lesson.demoType === 'react-memo-callback' && (
+            <ReactMemoCallbackDemo onTriggerStepSequence={triggerStepPulse} />
+          )}
+          {lesson.demoType === 'react-forms-custom-hooks' && (
+            <ReactFormsCustomHooksDemo onTriggerStepSequence={triggerStepPulse} />
           )}
           {lesson.demoType === 'react-props-lifting' && (
             <ReactPropsLiftingDemo onTriggerStepSequence={triggerStepPulse} />
