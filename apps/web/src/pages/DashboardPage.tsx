@@ -41,7 +41,7 @@ export function DashboardPage() {
             </span>
           </h1>
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-            DevVisual helps interns and junior developers master JavaScript, React, Redux Toolkit, RTK Query, and React Native through real interactive state flows, live action logs, and step-by-step explanations.
+            DevVisual makes learning JavaScript, React, Redux Toolkit, RTK Query, and React Native intuitive through real interactive state flows, live action logs, and step-by-step explanations.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
             {recommended && (

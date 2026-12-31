@@ -1,6 +1,6 @@
 # DevVisual — Interactive Programming Learning Platform
 
-**DevVisual** is an interactive educational platform that helps interns, beginners, and junior developers **see how programming concepts execute internally** rather than memorizing definitions.
+**DevVisual** is an interactive educational platform that helps everyone **see how programming concepts execute internally** rather than memorizing definitions.
 
 It now ships **18 complete interactive lessons** across a shared monorepo containing:
 - A shared TypeScript curriculum & business-logic package (`@devvisual/shared`)

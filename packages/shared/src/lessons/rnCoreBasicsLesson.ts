@@ -19,7 +19,7 @@ export const rnCoreBasicsLesson: Lesson = {
   whatIsIt:
     'React Native lets you write mobile UIs for Android and iOS using the same React components, hooks, Redux Toolkit, and RTK Query logic you already know from the web — rendered to real native platform views instead of HTML DOM nodes.',
   whyDoWeNeedIt:
-    'Interns coming from React Web often write <div> or expect Flexbox items to sit side-by-side by default. Learning these core differences early prevents layout bugs and sluggish scrolling.',
+    'Anyone coming from React Web often writes <div> or expects Flexbox items to sit side-by-side by default. Learning these core differences early prevents layout bugs and sluggish scrolling.',
   problemItSolves:
     'Rendering 500 items inside a ScrollView mounts every single native view at once and slows down phones. FlatList virtualizes the list so only the visible items on screen are rendered in memory.',
   howItWorksInternally: [
