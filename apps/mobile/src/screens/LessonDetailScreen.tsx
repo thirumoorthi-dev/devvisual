@@ -121,6 +121,9 @@ export function LessonDetailScreen() {
         <MobileRnFlexboxDemo onAction={bumpStep} />
       )}
       {(lesson.demoType === 'js-event-loop' ||
+        lesson.demoType === 'js-scope-hoisting' ||
+        lesson.demoType === 'js-closures' ||
+        lesson.demoType === 'js-destructuring-spread' ||
         lesson.demoType === 'react-usestate-render' ||
         lesson.demoType === 'react-props-lifting' ||
         lesson.demoType === 'react-useref' ||

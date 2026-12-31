@@ -32,6 +32,9 @@ import { RtkMultiSliceDemo } from '../components/demos/RtkMultiSliceDemo';
 import { RtkQueryUsersDemo } from '../components/demos/RtkQueryUsersDemo';
 import { RtkQueryAdvancedDemo } from '../components/demos/RtkQueryAdvancedDemo';
 import { JsArrayMethodsDemo } from '../components/demos/JsArrayMethodsDemo';
+import { JsScopeHoistingDemo } from '../components/demos/JsScopeHoistingDemo';
+import { JsClosuresDemo } from '../components/demos/JsClosuresDemo';
+import { JsDestructuringSpreadDemo } from '../components/demos/JsDestructuringSpreadDemo';
 import { JsEventLoopDemo } from '../components/demos/JsEventLoopDemo';
 import { ReactUseStateDemo } from '../components/demos/ReactUseStateDemo';
 import { ReactUseEffectDemo } from '../components/demos/ReactUseEffectDemo';
@@ -328,6 +331,15 @@ export function LessonDetailPage() {
           )}
           {lesson.demoType === 'js-array-methods' && (
             <JsArrayMethodsDemo onTriggerStepSequence={triggerStepPulse} />
+          )}
+          {lesson.demoType === 'js-scope-hoisting' && (
+            <JsScopeHoistingDemo onTriggerStepSequence={triggerStepPulse} />
+          )}
+          {lesson.demoType === 'js-closures' && (
+            <JsClosuresDemo onTriggerStepSequence={triggerStepPulse} />
+          )}
+          {lesson.demoType === 'js-destructuring-spread' && (
+            <JsDestructuringSpreadDemo onTriggerStepSequence={triggerStepPulse} />
           )}
           {lesson.demoType === 'js-event-loop' && (
             <JsEventLoopDemo onTriggerStepSequence={triggerStepPulse} />

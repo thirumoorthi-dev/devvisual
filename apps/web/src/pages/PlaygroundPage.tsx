@@ -6,6 +6,9 @@ import { RtkMultiSliceDemo } from '../components/demos/RtkMultiSliceDemo';
 import { RtkQueryUsersDemo } from '../components/demos/RtkQueryUsersDemo';
 import { RtkQueryAdvancedDemo } from '../components/demos/RtkQueryAdvancedDemo';
 import { JsArrayMethodsDemo } from '../components/demos/JsArrayMethodsDemo';
+import { JsScopeHoistingDemo } from '../components/demos/JsScopeHoistingDemo';
+import { JsClosuresDemo } from '../components/demos/JsClosuresDemo';
+import { JsDestructuringSpreadDemo } from '../components/demos/JsDestructuringSpreadDemo';
 import { JsEventLoopDemo } from '../components/demos/JsEventLoopDemo';
 import { ReactUseStateDemo } from '../components/demos/ReactUseStateDemo';
 import { ReactUseEffectDemo } from '../components/demos/ReactUseEffectDemo';
@@ -17,6 +20,9 @@ import { ReactContextDemo } from '../components/demos/ReactContextDemo';
 import { RnFlexboxCompareDemo } from '../components/demos/RnFlexboxCompareDemo';
 
 type TabKey =
+  | 'js-scope-hoisting'
+  | 'js-closures'
+  | 'js-spread'
   | 'js-arrays'
   | 'js-event-loop'
   | 'react-props-lifting'
@@ -34,6 +40,24 @@ type TabKey =
   | 'rtk-query-advanced';
 
 const TABS: { key: TabKey; label: string; icon: typeof Layers; desc: string }[] = [
+  {
+    key: 'js-scope-hoisting',
+    label: 'JS Scope & Hoisting',
+    icon: Code2,
+    desc: 'var vs let vs const & Temporal Dead Zone.',
+  },
+  {
+    key: 'js-closures',
+    label: 'JS Closures',
+    icon: Zap,
+    desc: 'Independent lexical backpacks in memory.',
+  },
+  {
+    key: 'js-spread',
+    label: 'JS Spread & Mutability',
+    icon: Code2,
+    desc: 'Immutable object copies vs direct mutation.',
+  },
   {
     key: 'js-arrays',
     label: 'JS map/filter/reduce',
@@ -166,6 +190,9 @@ export function PlaygroundPage() {
         })}
       </div>
 
+      {activeTab === 'js-scope-hoisting' && <JsScopeHoistingDemo />}
+      {activeTab === 'js-closures' && <JsClosuresDemo />}
+      {activeTab === 'js-spread' && <JsDestructuringSpreadDemo />}
       {activeTab === 'js-arrays' && <JsArrayMethodsDemo />}
       {activeTab === 'js-event-loop' && <JsEventLoopDemo />}
       {activeTab === 'react-props-lifting' && <ReactPropsLiftingDemo />}

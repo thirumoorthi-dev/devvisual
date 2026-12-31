@@ -1,4 +1,7 @@
 import { Lesson } from '../types';
+import { jsScopeHoistingLesson } from './jsScopeHoistingLesson';
+import { jsClosuresLesson } from './jsClosuresLesson';
+import { jsDestructuringSpreadLesson } from './jsDestructuringSpreadLesson';
 import { jsArrayMethodsLesson } from './jsArrayMethodsLesson';
 import { jsEventLoopLesson } from './jsEventLoopLesson';
 import { reactPropsLiftingLesson } from './reactPropsLiftingLesson';
@@ -16,6 +19,9 @@ import { rtkQueryAdvancedLesson } from './rtkQueryAdvancedLesson';
 import { rnCoreBasicsLesson } from './rnCoreBasicsLesson';
 
 export const LESSONS: Lesson[] = [
+  jsScopeHoistingLesson,
+  jsClosuresLesson,
+  jsDestructuringSpreadLesson,
   jsArrayMethodsLesson,
   jsEventLoopLesson,
   reactPropsLiftingLesson,
@@ -34,6 +40,9 @@ export const LESSONS: Lesson[] = [
 ];
 
 export {
+  jsScopeHoistingLesson,
+  jsClosuresLesson,
+  jsDestructuringSpreadLesson,
   jsArrayMethodsLesson,
   jsEventLoopLesson,
   reactPropsLiftingLesson,
