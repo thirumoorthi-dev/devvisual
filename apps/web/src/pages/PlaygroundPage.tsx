@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Atom, Code2, Globe, Layers, ListTodo, RefreshCw, Zap } from 'lucide-react';
 import { RtkCounterDemo } from '../components/demos/RtkCounterDemo';
 import { RtkTodoDemo } from '../components/demos/RtkTodoDemo';
+import { RtkMultiSliceDemo } from '../components/demos/RtkMultiSliceDemo';
 import { RtkQueryUsersDemo } from '../components/demos/RtkQueryUsersDemo';
 import { JsArrayMethodsDemo } from '../components/demos/JsArrayMethodsDemo';
 import { JsEventLoopDemo } from '../components/demos/JsEventLoopDemo';
@@ -15,6 +16,7 @@ type TabKey =
   | 'react-useeffect'
   | 'counter'
   | 'todo'
+  | 'multi-slice'
   | 'users-api';
 
 const TABS: { key: TabKey; label: string; icon: typeof Layers; desc: string }[] = [
@@ -53,6 +55,12 @@ const TABS: { key: TabKey; label: string; icon: typeof Layers; desc: string }[] 
     label: 'RTK Todo',
     icon: ListTodo,
     desc: 'Array CRUD with typed payloads & live action history.',
+  },
+  {
+    key: 'multi-slice',
+    label: 'RTK Multi-Slice',
+    icon: Layers,
+    desc: 'User, Cart & Notification slices inside one store.',
   },
   {
     key: 'users-api',
@@ -108,6 +116,7 @@ export function PlaygroundPage() {
       {activeTab === 'react-useeffect' && <ReactUseEffectDemo />}
       {activeTab === 'counter' && <RtkCounterDemo />}
       {activeTab === 'todo' && <RtkTodoDemo />}
+      {activeTab === 'multi-slice' && <RtkMultiSliceDemo />}
       {activeTab === 'users-api' && <RtkQueryUsersDemo />}
     </div>
   );

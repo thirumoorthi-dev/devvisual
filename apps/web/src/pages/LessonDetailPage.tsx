@@ -28,6 +28,7 @@ import { CodeExplainer } from '../components/visual/CodeExplainer';
 import { QuizPanel } from '../components/visual/QuizPanel';
 import { RtkCounterDemo } from '../components/demos/RtkCounterDemo';
 import { RtkTodoDemo } from '../components/demos/RtkTodoDemo';
+import { RtkMultiSliceDemo } from '../components/demos/RtkMultiSliceDemo';
 import { RtkQueryUsersDemo } from '../components/demos/RtkQueryUsersDemo';
 import { JsArrayMethodsDemo } from '../components/demos/JsArrayMethodsDemo';
 import { JsEventLoopDemo } from '../components/demos/JsEventLoopDemo';
@@ -308,6 +309,9 @@ export function LessonDetailPage() {
           )}
           {lesson.demoType === 'rtk-todo' && (
             <RtkTodoDemo onTriggerStepSequence={triggerStepPulse} />
+          )}
+          {lesson.demoType === 'rtk-multi-slice' && (
+            <RtkMultiSliceDemo onTriggerStepSequence={triggerStepPulse} />
           )}
           {lesson.demoType === 'rtk-query-users' && (
             <RtkQueryUsersDemo onTriggerStepSequence={triggerStepPulse} />

@@ -11,6 +11,7 @@ export type DifficultyLevel = 'beginner' | 'intermediate' | 'advanced';
 export type DemoType =
   | 'rtk-counter'
   | 'rtk-todo'
+  | 'rtk-multi-slice'
   | 'rtk-query-users'
   | 'js-array-methods'
   | 'js-event-loop'

@@ -5,6 +5,7 @@ import { reactUseStateLesson } from './reactUseStateLesson';
 import { reactUseEffectLesson } from './reactUseEffectLesson';
 import { rtkCounterLesson } from './rtkCounterLesson';
 import { rtkTodoLesson } from './rtkTodoLesson';
+import { rtkMultiSliceLesson } from './rtkMultiSliceLesson';
 import { rtkQueryUsersLesson } from './rtkQueryUsersLesson';
 
 export const LESSONS: Lesson[] = [
@@ -14,6 +15,7 @@ export const LESSONS: Lesson[] = [
   reactUseEffectLesson,
   rtkCounterLesson,
   rtkTodoLesson,
+  rtkMultiSliceLesson,
   rtkQueryUsersLesson,
 ];
 
@@ -24,5 +26,6 @@ export {
   reactUseEffectLesson,
   rtkCounterLesson,
   rtkTodoLesson,
+  rtkMultiSliceLesson,
   rtkQueryUsersLesson,
 };
