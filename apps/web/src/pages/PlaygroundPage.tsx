@@ -9,12 +9,18 @@ import { JsArrayMethodsDemo } from '../components/demos/JsArrayMethodsDemo';
 import { JsEventLoopDemo } from '../components/demos/JsEventLoopDemo';
 import { ReactUseStateDemo } from '../components/demos/ReactUseStateDemo';
 import { ReactUseEffectDemo } from '../components/demos/ReactUseEffectDemo';
+import { ReactPropsLiftingDemo } from '../components/demos/ReactPropsLiftingDemo';
+import { ReactContextDemo } from '../components/demos/ReactContextDemo';
+import { RnFlexboxCompareDemo } from '../components/demos/RnFlexboxCompareDemo';
 
 type TabKey =
   | 'js-arrays'
   | 'js-event-loop'
+  | 'react-props-lifting'
   | 'react-usestate'
   | 'react-useeffect'
+  | 'react-context'
+  | 'rn-flexbox'
   | 'counter'
   | 'todo'
   | 'multi-slice'
@@ -35,6 +41,12 @@ const TABS: { key: TabKey; label: string; icon: typeof Layers; desc: string }[] 
     desc: 'Call Stack, Microtasks, and Macrotasks execution order.',
   },
   {
+    key: 'react-props-lifting',
+    label: 'React Props & Lifting',
+    icon: Atom,
+    desc: 'One-way data flow & syncing sibling components.',
+  },
+  {
     key: 'react-usestate',
     label: 'React useState',
     icon: Atom,
@@ -45,6 +57,18 @@ const TABS: { key: TabKey; label: string; icon: typeof Layers; desc: string }[] 
     label: 'React useEffect',
     icon: RefreshCw,
     desc: 'Live mount, dependency updates, skips & cleanup log.',
+  },
+  {
+    key: 'react-context',
+    label: 'React Context API',
+    icon: Atom,
+    desc: 'Prop drilling vs Context vs Redux Toolkit.',
+  },
+  {
+    key: 'rn-flexbox',
+    label: 'RN Flexbox & Map',
+    icon: Layers,
+    desc: 'Web vs React Native tags & column default.',
   },
   {
     key: 'counter',
@@ -120,8 +144,11 @@ export function PlaygroundPage() {
 
       {activeTab === 'js-arrays' && <JsArrayMethodsDemo />}
       {activeTab === 'js-event-loop' && <JsEventLoopDemo />}
+      {activeTab === 'react-props-lifting' && <ReactPropsLiftingDemo />}
       {activeTab === 'react-usestate' && <ReactUseStateDemo />}
       {activeTab === 'react-useeffect' && <ReactUseEffectDemo />}
+      {activeTab === 'react-context' && <ReactContextDemo />}
+      {activeTab === 'rn-flexbox' && <RnFlexboxCompareDemo />}
       {activeTab === 'counter' && <RtkCounterDemo />}
       {activeTab === 'todo' && <RtkTodoDemo />}
       {activeTab === 'multi-slice' && <RtkMultiSliceDemo />}

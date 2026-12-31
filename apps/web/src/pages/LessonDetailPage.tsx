@@ -35,6 +35,9 @@ import { JsArrayMethodsDemo } from '../components/demos/JsArrayMethodsDemo';
 import { JsEventLoopDemo } from '../components/demos/JsEventLoopDemo';
 import { ReactUseStateDemo } from '../components/demos/ReactUseStateDemo';
 import { ReactUseEffectDemo } from '../components/demos/ReactUseEffectDemo';
+import { ReactPropsLiftingDemo } from '../components/demos/ReactPropsLiftingDemo';
+import { ReactContextDemo } from '../components/demos/ReactContextDemo';
+import { RnFlexboxCompareDemo } from '../components/demos/RnFlexboxCompareDemo';
 
 const SECTIONS = [
   { id: 'overview', label: 'Overview' },
@@ -331,6 +334,15 @@ export function LessonDetailPage() {
           )}
           {lesson.demoType === 'react-useeffect-lifecycle' && (
             <ReactUseEffectDemo onTriggerStepSequence={triggerStepPulse} />
+          )}
+          {lesson.demoType === 'react-props-lifting' && (
+            <ReactPropsLiftingDemo onTriggerStepSequence={triggerStepPulse} />
+          )}
+          {lesson.demoType === 'react-context' && (
+            <ReactContextDemo onTriggerStepSequence={triggerStepPulse} />
+          )}
+          {lesson.demoType === 'rn-core-basics' && (
+            <RnFlexboxCompareDemo onTriggerStepSequence={triggerStepPulse} />
           )}
         </section>
 

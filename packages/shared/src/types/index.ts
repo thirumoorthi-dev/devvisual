@@ -16,8 +16,11 @@ export type DemoType =
   | 'rtk-query-advanced'
   | 'js-array-methods'
   | 'js-event-loop'
+  | 'react-props-lifting'
   | 'react-usestate-render'
   | 'react-useeffect-lifecycle'
+  | 'react-context'
+  | 'rn-core-basics'
   | 'none';
 
 export interface LearningModule {

@@ -10,6 +10,7 @@ import { MobileTodoDemo } from '../components/MobileTodoDemo';
 import { MobileUsersApiDemo } from '../components/MobileUsersApiDemo';
 import { MobileMultiSliceDemo } from '../components/MobileMultiSliceDemo';
 import { MobileRtkQueryAdvancedDemo } from '../components/MobileRtkQueryAdvancedDemo';
+import { MobileRnFlexboxDemo } from '../components/MobileRnFlexboxDemo';
 import { MobileArrayMethodsDemo } from '../components/MobileArrayMethodsDemo';
 import { MobileUseEffectDemo } from '../components/MobileUseEffectDemo';
 import { colors } from '../theme/colors';
@@ -116,8 +117,13 @@ export function LessonDetailScreen() {
       {lesson.demoType === 'react-useeffect-lifecycle' && (
         <MobileUseEffectDemo onAction={bumpStep} />
       )}
+      {lesson.demoType === 'rn-core-basics' && (
+        <MobileRnFlexboxDemo onAction={bumpStep} />
+      )}
       {(lesson.demoType === 'js-event-loop' ||
-        lesson.demoType === 'react-usestate-render') && (
+        lesson.demoType === 'react-usestate-render' ||
+        lesson.demoType === 'react-props-lifting' ||
+        lesson.demoType === 'react-context') && (
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Interactive Step Walkthrough</Text>
           <Text style={styles.body}>
